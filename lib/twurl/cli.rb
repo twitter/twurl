@@ -230,7 +230,7 @@ Supported Commands: #{SUPPORTED_COMMANDS.sort.join(', ')}
       end
 
       def data
-        on('-d', '--data [data]', 'Sends the specified data in a POST request to the HTTP server.') do |data|
+        on('-d', '--data data', 'Sends the specified data in a POST request to the HTTP server.') do |data|
           if options.args.count { |item| /^content-type:\s+application\/json/i.match(item) } > 0
             options.json_data = true
             options.data = data
@@ -243,7 +243,7 @@ Supported Commands: #{SUPPORTED_COMMANDS.sort.join(', ')}
       end
 
       def raw_data
-        on('-r', '--raw-data [data]', 'Sends the specified data as it is in a POST request to the HTTP server.') do |data|
+        on('-r', '--raw-data data', 'Sends the specified data as it is in a POST request to the HTTP server.') do |data|
           if options.raw_data
             raise Exception, "ERROR: can't specify '-r' option more than once"
           elsif options.args.include?('-d') || options.args.include?('--data')
@@ -255,7 +255,7 @@ Supported Commands: #{SUPPORTED_COMMANDS.sort.join(', ')}
       end
 
       def headers
-        on('-A', '--header [header]', 'Adds the specified header to the request to the HTTP server.') do |header|
+        on('-A', '--header header', 'Adds the specified header to the request to the HTTP server.') do |header|
           key, value = header.split(': ')
           options.headers[key] = value
         end
@@ -279,7 +279,7 @@ Supported Commands: #{SUPPORTED_COMMANDS.sort.join(', ')}
       end
 
       def request_method
-        on('-X', '--request-method [method]', 'Request method (default: GET)') do |request_method|
+        on('-X', '--request-method method', 'Request method (default: GET)') do |request_method|
           options.request_method = request_method.downcase
         end
       end
